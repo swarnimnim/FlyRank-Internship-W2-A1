@@ -1,46 +1,40 @@
-# FlyRank Internship — W2 A1: CRUD API
-A simple **To-Do CRUD API** built using **Python + FastAPI**. It supports creating, reading, updating, and deleting tasks using an in-memory list.
+# FlyRank Internship — W3 A1: CRUD API with SQLite
+A simple To-Do CRUD API built using **Python, FastAPI, and SQLite**.
+
 ## Tech Stack
 * Python 3
 * FastAPI
+* SQLite
 * Uvicorn
-* Pydantic
 
 ## Features
-* Full CRUD operations
+* Create, read, update, and delete tasks
+* Persistent SQLite database
 * Input validation
 * Proper HTTP status codes
 * Interactive Swagger UI
-* In-memory data storage
 
 ## How to Run
 ### 1. Clone the repository
-
 ```bash
 git clone https://github.com/swarnimnim/FlyRank-Internship-W2-A1.git
 cd FlyRank-Internship-W2-A1
 ```
-
-### 2. Create & activate virtual environment
-
+### 2. Create and activate virtual environment
 ```bash
 python -m venv venv
 venv\Scripts\activate
 ```
-
 ### 3. Install dependencies
-
 ```bash
 pip install fastapi uvicorn
 ```
-
 ### 4. Start the server
-
 ```bash
 uvicorn main:app --reload
 ```
-
-API: `http://localhost:8000`
+The API runs at:
+`http://localhost:8000`
 
 ## API Endpoints
 
@@ -62,41 +56,46 @@ API: `http://localhost:8000`
 * `400` — Invalid input
 * `404` — Task not found
 
-## Example
+## Database
 
-**POST `/tasks`**
-```json
-{
-  "title": "Buy milk"
-}
+This project uses **SQLite** for persistent data storage.
+The database is stored locally as:
+
+```text
+tasks.db
 ```
 
-Response:
-```json
-{
-  "id": 4,
-  "title": "Buy milk",
-  "done": false
-}
+The database and `tasks` table are created automatically when the application starts. Three example tasks are inserted only when the table is empty.
+
+Unlike the previous in-memory version, tasks now **survive server restarts**.
+
+## Example SQL Queries
+
+```sql
+SELECT * FROM tasks;
+```
+
+```sql
+SELECT * FROM tasks WHERE done = 1;
+```
+
+```sql
+SELECT COUNT(*) FROM tasks;
+```
+
+```sql
+UPDATE tasks SET done = 1;
 ```
 
 ## Swagger UI
-FastAPI automatically provides interactive documentation at:
-**http://localhost:8000/docs**
-Use **Try it out** to test the complete CRUD cycle.
 
-## curl Example
-```bash
-curl -i http://localhost:8000/tasks/1
-```
-Example response:
-```text
-HTTP/1.1 200 OK
-```
+Interactive API documentation is available at:
+**http://localhost:8000/docs**
+Use **Try it out** to test all CRUD operations.
 
 ## Storage
-Tasks are stored in an **in-memory Python list**, so all data is reset when the server restarts. No database is used.
+`tasks.db` is generated automatically and is excluded from Git using `.gitignore`.
 
 ## Author
 **Rashi Swarnim**
-FlyRank Internship — W2 A1
+FlyRank Internship — W3
